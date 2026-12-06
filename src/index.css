@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #FAF8EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #F4F1DF;
+  --bg-surface-tint: #EFF3DF;
+  --text-primary: #053323;
+  --text-secondary: #2F5C4A;
+  --text-muted: #5A7A6B;
+  --brand-forest: #07553B;
+  --brand-forest-hover: #05422D;
+  --brand-lime: #CED46A;
+  --brand-lime-soft: #E9ECA9;
+  --border-hairline: rgba(7, 85, 59, 0.14);
+  --shadow-card: 0 8px 24px -8px rgba(7, 85, 59, 0.12), 0 2px 6px -2px rgba(7, 85, 59, 0.06);
+  --shadow-card-hover: 0 18px 34px -10px rgba(7, 85, 59, 0.2), 0 4px 12px -4px rgba(7, 85, 59, 0.08);
+}
+
+.dark {
+  --bg-canvas: #042419;
+  --bg-surface: #073324;
+  --bg-surface-warm: #0B402E;
+  --bg-surface-tint: #0E4A36;
+  --text-primary: #FAF8EC;
+  --text-secondary: #D4DFC5;
+  --text-muted: #9EB5A5;
+  --brand-forest: #CED46A;
+  --brand-forest-hover: #DCE189;
+  --brand-lime: #CED46A;
+  --brand-lime-soft: #1B5A42;
+  --border-hairline: rgba(206, 212, 106, 0.18);
+  --shadow-card: 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 18px 36px -10px rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+/* Tactile scrapbook paper grain texture (ultra-subtle CSS pattern) */
+.paper-grain {
+  background-image: radial-gradient(rgba(7, 85, 59, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.dark .paper-grain {
+  background-image: radial-gradient(rgba(206, 212, 106, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Polaroid card gentle lift & playful tilt on hover */
+.scrapbook-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  .scrapbook-card:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .scrapbook-card-alt:hover {
+    transform: translateY(-4px) rotate(0.6deg);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* Celebration pop animation for hearts & done status */
+@keyframes pop-heart {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: pop-heart 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes float-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -44px)) scale(1.25) rotate(var(--rot, 18deg));
+  }
+}
+
+.burst-particle {
+  animation: float-burst 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrapbook-card:hover,
+  .scrapbook-card-alt:hover {
+    transform: none;
+  }
+  .animate-pop,
+  .burst-particle {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal tag strips & mobile bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for mobile bottom tab bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
